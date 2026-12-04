@@ -7,5 +7,5 @@ Here is database of [tgju-api](https://github.com/BlackIQ/tgju-api).
 Using Docker compose:
 
 ```shell
-docker compose -p tgju-databases -f compose.database.yml up -d
+docker compose -p tgju-databases up -d
 ```
