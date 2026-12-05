@@ -3,8 +3,6 @@ services:
     image: postgres:18-trixie
     container_name: tgju-postgres
     restart: unless-stopped
-    networks:
-      - tgju-network
     ports:
       - "4523:5432"
     volumes:
@@ -24,8 +22,6 @@ services:
     image: redis:8-trixie
     container_name: tgju-redis
     restart: unless-stopped
-    networks:
-      - tgju-network
     ports:
       - "9763:6379"
     volumes:
@@ -42,8 +38,6 @@ services:
     image: rabbitmq:3.12-management
     container_name: tgju-rabbitmq
     restart: unless-stopped
-    networks:
-      - tgju-network
     ports:
       - "7256:5672"
       - "17256:15672"
@@ -67,5 +61,6 @@ services:
       start_period: 40s
 
 networks:
-  tgju-network:
+  default:
+    name: tgju-network
     external: true
