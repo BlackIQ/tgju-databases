@@ -6,7 +6,7 @@ services:
     ports:
       - "4523:5432"
     volumes:
-      - ./.data/postgres:/var/lib/postgresql
+      - /volumes/databases/postgres:/var/lib/postgresql
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -25,7 +25,7 @@ services:
     ports:
       - "9763:6379"
     volumes:
-      - ./.data/redis:/data
+      - /volumes/databases/redis:/data
     command: redis-server --requirepass ${REDIS_PASSWORD}
     healthcheck:
       test: ["CMD-SHELL", 'redis-cli -a "$$REDIS_PASSWORD" ping | grep -q PONG']
@@ -42,7 +42,7 @@ services:
       - "7256:5672"
       - "17256:15672"
     volumes:
-      - ./.data/rabbitmq:/var/lib/rabbitmq
+      - /volumes/databases/rabbitmq:/var/lib/rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
